@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marchés du Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0D0A06;
+  --cream:#FAF6EF;
+  --warm:#F5EDD8;
+  --terracotta:#C04B1A;
+  --terra-light:#F7E5D9;
+  --terra-dark:#7A2D0C;
+  --gold:#C8961A;
+  --gold-light:#FAF0D0;
+  --green:#2A6E2A;
+  --green-light:#E5F2E5;
+  --blue:#0C4A7C;
+  --blue-light:#E0EBF8;
+  --muted:#8A7A68;
+  --border:#E8DFD0;
+  --border-strong:#C8B89A;
+  --card-bg:#FFFFFF;
+  --section-bg:#F9F4EC;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── HEADER ── */
+.header{
+  background:var(--ink);
+  padding:28px 20px 24px;
+  position:relative;
+  overflow:hidden;
+}
+
+.header::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(192,75,26,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,150,26,0.14) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.header-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;}
+
+.header-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.header-flag{
+  display:flex;
+  gap:0;
+  border-radius:3px;
+  overflow:hidden;
+  height:14px;
+  width:22px;
+  flex-shrink:0;
+}
+
+.flag-g{background:#009A44;flex:1}
+.flag-y{background:#FCD116;flex:1}
+.flag-r{background:#CE1126;flex:1}
+
+.header-eyebrow-text{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.12em;
+  color:rgba(250,246,239,0.5);
+  text-transform:uppercase;
+}
+
+.header-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,7vw,42px);
+  font-weight:900;
+  color:#FAF6EF;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+  margin-bottom:6px;
+}
+
+.header-title em{
+  font-style:italic;
+  color:var(--gold);
+}
+
+.header-sub{
+  font-size:13px;
+  color:rgba(250,246,239,0.55);
+  font-weight:400;
+  letter-spacing:0.01em;
+}
+
+.header-sub strong{
+  color:rgba(250,246,239,0.8);
+  font-weight:500;
+}
+
+/* ── DAY SELECTOR ── */
+.day-strip{
+  background:var(--card-bg);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px rgba(13,10,6,0.07);
+}
+
+.day-strip-label{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.days-row{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+
+.day-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  padding:10px 2px 9px;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  background:var(--section-bg);
+  cursor:pointer;
+  transition:all .18s cubic-bezier(.4,0,.2,1);
+  min-height:60px;
+  justify-content:center;
+  position:relative;
+}
+
+.day-btn:hover:not(.active){
+  border-color:var(--terracotta);
+  background:var(--terra-light);
+  transform:translateY(-1px);
+}
+
+.day-btn.active{
+  background:var(--terracotta);
+  border-color:var(--terracotta);
+  box-shadow:0 4px 14px rgba(192,75,26,0.35);
+  transform:translateY(-2px);
+}
+
+.day-abbr{
+  font-size:10px;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.day-btn.active .day-abbr{color:rgba(250,246,239,0.75)}
+
+.day-count{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1;
+}
+.day-btn.active .day-count{color:#FAF6EF}
+
+.day-pip{
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--border-strong);
+}
+.day-btn.active .day-pip{background:rgba(250,246,239,0.5)}
+
+/* ── FILTERS ── */
+.filters-bar{
+  background:var(--card-bg);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.search-wrap{
+  flex:1;
+  position:relative;
+}
+.search-wrap i{
+  position:absolute;
+  left:11px;top:50%;
+  transform:translateY(-50%);
+  font-size:16px;
+  color:var(--muted);
+  pointer-events:none;
+}
+.search-wrap input{
+  width:100%;
+  padding:9px 12px 9px 34px;
+  border:1.5px solid var(--border);
+  border-radius:30px;
+  font-family:'Outfit',sans-serif;
+  font-size:13px;
+  color:var(--ink);
+  background:var(--section-bg);
+  outline:none;
+  transition:border-color .15s;
+}
+.search-wrap input:focus{border-color:var(--terracotta);background:#fff}
+.search-wrap input::placeholder{color:var(--muted)}
+
+.dept-sel{
+  padding:9px 30px 9px 14px;
+  border:1.5px solid var(--border);
+  border-radius:30px;
+  font-family:'Outfit',sans-serif;
+  font-size:13px;
+  color:var(--ink);
+  background:var(--section-bg);
+  outline:none;
+  cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%238A7A68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  background-color:var(--section-bg);
+  max-width:130px;
+  transition:border-color .15s;
+}
+.dept-sel:focus{border-color:var(--terracotta)}
+
+/* ── STATS BAND ── */
+.stats-band{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.stat-cell{
+  background:var(--card-bg);
+  padding:12px 8px 10px;
+  text-align:center;
+  transition:background .15s;
+}
+
+.stat-val{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:700;
+  color:var(--terracotta);
+  line-height:1;
+  display:block;
+}
+.stat-val.small{font-size:15px;padding-top:5px}
+
+.stat-lbl{
+  font-size:9.5px;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-top:3px;
+  display:block;
+}
+
+/* ── COUNT INFO ── */
+.count-bar{
+  padding:8px 16px 0;
+  font-size:12px;
+  color:var(--muted);
+  display:none;
+}
+.count-bar b{color:var(--terracotta);font-weight:600}
+
+/* ── CONTENT ── */
+.content{
+  padding:16px 16px 40px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.dept-section{margin-bottom:28px;animation:fadeUp .25s ease both}
+
+.dept-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1.5px solid var(--border);
+}
+
+.dept-icon{
+  width:30px;height:30px;
+  border-radius:8px;
+  background:var(--terra-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;
+  color:var(--terracotta);
+  flex-shrink:0;
+}
+
+.dept-name{
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--terra-dark);
+  flex:1;
+}
+
+.dept-badge{
+  font-size:11px;
+  font-weight:600;
+  background:var(--terra-light);
+  color:var(--terracotta);
+  padding:3px 10px;
+  border-radius:20px;
+}
+
+/* ── MARKET CARDS ── */
+.mkt-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:9px;
+}
+
+.mkt-card{
+  background:var(--card-bg);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:12px 13px 11px;
+  cursor:default;
+  transition:all .18s cubic-bezier(.4,0,.2,1);
+  position:relative;
+  overflow:hidden;
+  animation:pop .22s ease both;
+}
+
+.mkt-card:hover{
+  border-color:var(--terracotta);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(192,75,26,0.12);
+}
+
+.mkt-card.featured{
+  border-color:var(--gold);
+  background:linear-gradient(135deg,#FFFBF0 0%,#FFF7E2 100%);
+}
+.mkt-card.featured::before{
+  content:'★';
+  position:absolute;
+  top:8px;right:10px;
+  font-size:11px;
+  color:var(--gold);
+}
+
+.mkt-card.betail-card{
+  border-left:3px solid var(--gold);
+  border-radius:0 14px 14px 0;
+}
+
+.mkt-name{
+  font-family:'Playfair Display',serif;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.3;
+  margin-bottom:5px;
+  padding-right:14px;
+}
+
+.mkt-note{
+  font-size:11px;
+  color:var(--muted);
+  font-style:italic;
+  margin-bottom:7px;
+  line-height:1.4;
+}
+
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+
+.badge{
+  font-size:10px;
+  font-weight:600;
+  padding:2px 7px;
+  border-radius:20px;
+  letter-spacing:0.02em;
+}
+
+.b-freq{background:var(--green-light);color:var(--green)}
+.b-betail{background:var(--gold-light);color:#7A4E0A}
+.b-fixe{background:var(--blue-light);color:var(--blue)}
+.b-flottant{background:#EEF0FE;color:#3832A0}
+.b-moderne{background:var(--section-bg);color:var(--muted)}
+.b-quotidien{background:#FFF0F0;color:#9B1C1C}
+
+.next-day{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:10.5px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.next-day .pill{
+  background:var(--terracotta);
+  color:#FAF6EF;
+  padding:1px 7px;
+  border-radius:20px;
+  font-weight:500;
+  font-size:10px;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  text-align:center;
+  padding:60px 20px;
+  color:var(--muted);
+}
+.empty-state i{font-size:44px;color:var(--border-strong);display:block;margin-bottom:12px}
+.empty-state p{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.empty-state small{font-size:13px}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--ink);
+  color:rgba(250,246,239,0.4);
+  text-align:center;
+  padding:18px 20px;
+  font-size:11.5px;
+  letter-spacing:0.02em;
+}
+.footer strong{color:rgba(250,246,239,0.7)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pop{
+  from{opacity:0;transform:scale(.96)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ── RESPONSIVE ── */
+@media(min-width:600px){
+  .header{padding:36px 28px 30px}
+  .day-strip{padding:16px 24px}
+  .filters-bar{padding:12px 24px}
+  .days-row{gap:7px}
+  .day-btn{min-height:68px}
+  .day-count{font-size:20px}
+  .day-abbr{font-size:11px}
+  .stat-val{font-size:28px}
+  .content{padding:20px 24px 48px}
+  .mkt-grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}
+  .mkt-name{font-size:14px}
+  .dept-name{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-eyebrow">
+      <div class="header-flag">
+        <div class="flag-g"></div>
+        <div class="flag-y"></div>
+        <div class="flag-r"></div>
+      </div>
+      <span class="header-eyebrow-text">République du Bénin</span>
+    </div>
+    <h1 class="header-title">Marchés du <em>Bénin</em></h1>
+    <p class="header-sub"><strong>12 départements</strong> · Calendrier hebdomadaire des marchés</p>
+  </div>
+</header>
+
+<!-- DAY SELECTOR -->
+<div class="day-strip">
+  <div class="day-strip-label">Choisir un jour</div>
+  <div class="days-row" id="daysRow" role="group" aria-label="Jours de la semaine"></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <div class="search-wrap">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" id="searchInput" placeholder="Rechercher un marché…" oninput="render()" aria-label="Rechercher">
+  </div>
+  <select class="dept-sel" id="deptFilter" onchange="render()" aria-label="Filtrer par département">
+    <option value="">Tous les départements</option>
+    <option>Littoral</option><option>Atlantique</option><option>Ouémé</option>
+    <option>Zou</option><option>Collines</option><option>Borgou</option>
+    <option>Alibori</option><option>Atacora</option><option>Donga</option>
+    <option>Plateau</option><option>Couffo</option><option>Mono</option>
+  </select>
+</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-cell">
+    <span class="stat-val" id="sA">—</span>
+    <span class="stat-lbl">Marchés actifs</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-val" id="sB">—</span>
+    <span class="stat-lbl">Marchés à bétail</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-val" id="sD">—</span>
+    <span class="stat-lbl">Départements</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-val small" id="sN">—</span>
+    <span class="stat-lbl">Prochain jour</span>
+  </div>
+</div>
+
+<div class="count-bar" id="countBar">
+  Affichage de <b id="countVal">0</b> marchés
+</div>
+
+<!-- OUTPUT -->
+<main class="content" id="output">
+  <div class="empty-state">
+    <i class="ti ti-hand-click" aria-hidden="true"></i>
+    <p>Sélectionnez un jour</p>
+    <small>pour voir les marchés ouverts</small>
+  </div>
+</main>
+
+<footer class="footer">
+  Données des marchés du Bénin · <strong>12 départements · 200+ marchés répertoriés</strong>
+</footer>
+
+<script>
+const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const DSHORT=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+const DEPT_ICONS={
+  'Littoral':'🏙','Atlantique':'🌊','Ouémé':'🌿','Zou':'🏛','Collines':'⛰',
+  'Borgou':'🌾','Alibori':'🌵','Atacora':'🗻','Donga':'🦅','Plateau':'🌄',
+  'Couffo':'🌺','Mono':'🏖'
+};
+
+const markets=[
+  {name:'Dantokpa',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,note:'Plus grand marché d\'Afrique de l\'Ouest'},
+  {name:'Ganhi',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Tokplégbé',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Aïdjèdo',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Gbégamey',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Mènontin',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Wologuédè',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Cadjèhoun',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Midombo',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Hlazounto / Sainte Trinité',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true,moderne:true},
+  {name:'Marché aux poissons de Dantokpa',dept:'Littoral',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:true},
+  {name:'Marché flottant de Ganvié',dept:'Atlantique',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:false,flottant:true,note:'Échanges en pirogue sur le lac Nokoué'},
+  {name:'Sey (Toffo)',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Hadjanaho',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sékou',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kpassè',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Ahihohomey (Abomey-Calavi)',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Zè',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Toffo',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tori-Gare',dept:'Atlantique',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Godonoutin',dept:'Atlantique',jours:['Lundi','Mercredi','Vendredi','Dimanche'],periodicite:'4×/semaine',betail:false,fixe:false},
+  {name:'Bétail Zè',dept:'Atlantique',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:true,fixe:false},
+  {name:'Tori-Bossito',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Déssa',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Saint-Michel d\'Allada',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Zinvié',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tokpadomè',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Agbata',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Hêvié-Djêganto',dept:'Atlantique',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Misséssin',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Lotin-Gbèdjèwin',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Hêkanmê',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Ouègbo',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Soka',dept:'Atlantique',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Tangbo-Djêvié',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Yôvô-hi',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sèdjè-Dénou',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Savi',dept:'Atlantique',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Avakpa',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Cococôdji',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Glodjigbé',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ouèdo-Déssato',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Pahou',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Sèhouè',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ganvié-Agblonmè (So-Ava)',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Aïfa',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Akassato',dept:'Atlantique',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Azowlissè',dept:'Ouémé',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Affamè',dept:'Ouémé',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Podji Agué (Sèmè-Podji)',dept:'Ouémé',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:false,fixe:false},
+  {name:'Adjarra',dept:'Ouémé',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Sèmè-Podji',dept:'Ouémé',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:true,fixe:false},
+  {name:'Hozin',dept:'Ouémé',jours:['Lundi','Mercredi','Vendredi','Dimanche'],periodicite:'4×/semaine',betail:false,fixe:false},
+  {name:'Kouti',dept:'Ouémé',jours:['Mardi','Jeudi','Samedi'],periodicite:'3×/semaine',betail:false,fixe:false},
+  {name:'Gbangnito',dept:'Ouémé',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Ahidahomè (Porto-Novo)',dept:'Ouémé',jours:['Mardi','Jeudi','Samedi'],periodicite:'3×/semaine',betail:false,fixe:false},
+  {name:'Vakon-Attinsa',dept:'Ouémé',jours:['Mardi','Jeudi','Samedi'],periodicite:'3×/semaine',betail:false,fixe:false},
+  {name:'Gbagla-Ganfan',dept:'Ouémé',jours:['Mardi','Jeudi','Samedi'],periodicite:'3×/semaine',betail:false,fixe:false},
+  {name:'Ouando (Porto-Novo)',dept:'Ouémé',jours:['Mardi','Jeudi','Samedi'],periodicite:'3×/semaine',betail:false,fixe:false,note:'Grand centre marchand, 5e arrondissement de Porto-Novo'},
+  {name:'Missérété',dept:'Ouémé',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Atchoukpa-Houdoto',dept:'Ouémé',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Avrankou',dept:'Ouémé',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Akpro-Missérété',dept:'Ouémé',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Dangbo',dept:'Ouémé',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Akpadanou',dept:'Ouémé',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Adjarra',dept:'Ouémé',jours:['Jeudi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Houndjro (Abomey)',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Oumbèga',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Houandougon',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Domè',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Djidja',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Dan',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Azogotchébou (Covè)',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Dovi-Dovè',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Djidja (Avokanzoun)',dept:'Zou',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:true,fixe:false},
+  {name:'Setto',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Za-Hla',dept:'Zou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kpokissa',dept:'Zou',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Agouna',dept:'Zou',jours:['Mardi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ouinhi',dept:'Zou',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tindji (Akodédjro)',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Agbangninzoun',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Dasso',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Zakpota (Tindji)',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:true,fixe:false},
+  {name:'Bohicon',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false,note:'Marché international, carrefour de redistribution nord-sud'},
+  {name:'Hlanxi (Zogbodomey)',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Houndo',dept:'Zou',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Oulounda-Agadjaligbo',dept:'Zou',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Kotokpa',dept:'Zou',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Kpédékpo',dept:'Zou',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Massi',dept:'Zou',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Tchetti',dept:'Collines',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Savè',dept:'Collines',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Savalou (Lèma)',dept:'Collines',jours:['Lundi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Tchaouxi (Savalou)',dept:'Collines',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sowigandji',dept:'Collines',jours:['Mardi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Lahotan',dept:'Collines',jours:['Mardi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ungbadjo (Dassa-Zoumè)',dept:'Collines',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Aklankpa',dept:'Collines',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bantè',dept:'Collines',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Monkpa',dept:'Collines',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Gouka',dept:'Collines',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Gbomina (Glazoué)',dept:'Collines',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false,note:'Carrefour de l\'igname'},
+  {name:'Ikinmon',dept:'Collines',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ouèssè',dept:'Collines',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Pira',dept:'Collines',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Paouingnan',dept:'Collines',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Ouèssè (Laminou)',dept:'Collines',jours:['Jeudi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Logozohè',dept:'Collines',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ottola',dept:'Collines',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Doumé',dept:'Collines',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Djalloukou',dept:'Collines',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Gobada',dept:'Collines',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ouèdèmè',dept:'Collines',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Biro',dept:'Borgou',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Tchaourou',dept:'Borgou',jours:['Lundi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Gamia',dept:'Borgou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Guéssou-Bani',dept:'Borgou',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Sèkèrè',dept:'Borgou',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sinendé-Centre',dept:'Borgou',jours:['Lundi','Mercredi','Vendredi','Dimanche'],periodicite:'4×/semaine',betail:false,fixe:false},
+  {name:'Tchaourou',dept:'Borgou',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Fo-Bouré',dept:'Borgou',jours:['Mardi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Tchikandou',dept:'Borgou',jours:['Mardi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Parakou (ASELCOP)',dept:'Borgou',jours:['Mardi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Dérassi',dept:'Borgou',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bembèrèkè',dept:'Borgou',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Kalalé',dept:'Borgou',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Taki-Sari (Nikki)',dept:'Borgou',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'N\'Dali',dept:'Borgou',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Arzèkè (Parakou)',dept:'Borgou',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false,note:'Marché dominant les échanges du nord du pays'},
+  {name:'Bèrèbouayé',dept:'Borgou',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail N\'Dali (Bori)',dept:'Borgou',jours:['Samedi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Bétail Nikki (Ouenra)',dept:'Borgou',jours:['Dimanche'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Tchatchou',dept:'Borgou',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bouanri',dept:'Borgou',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Sikki',dept:'Borgou',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Goumori',dept:'Alibori',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Banikoara',dept:'Alibori',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sompérékou',dept:'Alibori',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kandi',dept:'Alibori',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sori',dept:'Alibori',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Toura',dept:'Alibori',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Birni-Maro',dept:'Alibori',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Malanville (Guéné)',dept:'Alibori',jours:['Jeudi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Founougo',dept:'Alibori',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Gogounou',dept:'Alibori',jours:['Vendredi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Malanville',dept:'Alibori',jours:['Vendredi','Samedi','Dimanche'],periodicite:'3×/semaine',betail:false,fixe:false},
+  {name:'Garo',dept:'Alibori',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Karimama',dept:'Alibori',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Gogounou',dept:'Alibori',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Dunkassa',dept:'Alibori',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Banikoara',dept:'Alibori',jours:['Samedi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Ségbana',dept:'Alibori',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Kouaba',dept:'Atacora',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Ban\'têtê (Tanguiéta)',dept:'Atacora',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Tokotoko',dept:'Atacora',jours:['Lundi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Tchabikouma',dept:'Atacora',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tanéka-Koko',dept:'Atacora',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Manta',dept:'Atacora',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Toucountouna',dept:'Atacora',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kouandé',dept:'Atacora',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Boukoumbé',dept:'Atacora',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false,note:'Célèbre pour son tchoukoutou et ses pipes gravées'},
+  {name:'Natitingou',dept:'Atacora',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kérou',dept:'Atacora',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tèkontè',dept:'Atacora',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tobré',dept:'Atacora',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sinaïciré',dept:'Atacora',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Cobly',dept:'Atacora',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Taki-Sari (Péhunco)',dept:'Atacora',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Niaro',dept:'Atacora',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Péhunco',dept:'Atacora',jours:['Jeudi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Perma',dept:'Atacora',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Matéri',dept:'Atacora',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Matéri',dept:'Atacora',jours:['Jeudi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Mangou',dept:'Atacora',jours:['Dimanche'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bougou',dept:'Donga',jours:['Lundi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Zougou-Yobou (Djougou)',dept:'Donga',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Djougou (Kolokondé)',dept:'Donga',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:true,fixe:false},
+  {name:'Kikélé',dept:'Donga',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kassoua-Allah',dept:'Donga',jours:['Mardi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bariyénou',dept:'Donga',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kolokondé',dept:'Donga',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Copargo',dept:'Donga',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Patargo',dept:'Donga',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Bassila (Aoro)',dept:'Donga',jours:['Mercredi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Goussédéa (Bassila)',dept:'Donga',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bénin (comm. de Ouaké)',dept:'Donga',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Matchatom',dept:'Donga',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Alédjo',dept:'Donga',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Manigri',dept:'Donga',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Barei',dept:'Donga',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Paparapanga',dept:'Donga',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Kpaou',dept:'Donga',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Gaounga',dept:'Donga',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Obada (Pobè)',dept:'Plateau',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Ikpinlè',dept:'Plateau',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Kétou (Iwoyé)',dept:'Plateau',jours:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],periodicite:'quotidien',betail:true,fixe:false},
+  {name:'Yoko',dept:'Plateau',jours:['Lundi','Mercredi','Vendredi','Dimanche'],periodicite:'4×/semaine',betail:false,fixe:false},
+  {name:'Assena (Kétou)',dept:'Plateau',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Efêoutê',dept:'Plateau',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Akitigbo',dept:'Plateau',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Ifangni',dept:'Plateau',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Toubè',dept:'Plateau',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Adigun',dept:'Plateau',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Aba',dept:'Plateau',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Banigbé',dept:'Plateau',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Sakété',dept:'Plateau',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Illara',dept:'Plateau',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Takon',dept:'Plateau',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Mondogan',dept:'Plateau',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Mouodani',dept:'Plateau',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tatonnoukon',dept:'Plateau',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ita-Djêbou',dept:'Plateau',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Klouékanmè',dept:'Couffo',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Tchito',dept:'Couffo',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Bétail Dogbo (Tota)',dept:'Couffo',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:true,fixe:false},
+  {name:'Dogbo',dept:'Couffo',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Djékpétimey',dept:'Couffo',jours:['Mardi','Samedi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Azovè',dept:'Couffo',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false,note:'Animation périodique tous les 5 jours'},
+  {name:'Kissamè',dept:'Couffo',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Yénawa (Sodokui)',dept:'Couffo',jours:['Mercredi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Dévè',dept:'Couffo',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Hlassamè',dept:'Couffo',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Lokossa',dept:'Mono',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Kpinnou',dept:'Mono',jours:['Lundi','Vendredi'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Doutou',dept:'Mono',jours:['Mardi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Comé',dept:'Mono',jours:['Mardi','Dimanche'],periodicite:'2×/semaine',betail:false,fixe:false},
+  {name:'Agoué',dept:'Mono',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Honhoué',dept:'Mono',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Akodéha',dept:'Mono',jours:['Mercredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Danhoué',dept:'Mono',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Ouèdèmè-dja',dept:'Mono',jours:['Jeudi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Sè',dept:'Mono',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Adjaha',dept:'Mono',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Lobogo',dept:'Mono',jours:['Vendredi'],periodicite:'1×/semaine',betail:false,fixe:false},
+  {name:'Bétail Bopa (Lobogo)',dept:'Mono',jours:['Vendredi'],periodicite:'1×/semaine',betail:true,fixe:false},
+  {name:'Grand-Popo',dept:'Mono',jours:['Samedi'],periodicite:'1×/semaine',betail:false,fixe:false},
+];
+
+let currentDay = null;
+
+function countDay(d){return markets.filter(m=>m.jours.includes(d)).length}
+
+function buildDays(){
+  const row = document.getElementById('daysRow');
+  DAYS.forEach((day,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'day-btn';
+    btn.setAttribute('aria-label',`${day} — ${countDay(day)} marchés`);
+    btn.innerHTML = `<span class="day-abbr">${DSHORT[i]}</span><span class="day-count">${countDay(day)}</span><span class="day-pip"></span>`;
+    btn.onclick = ()=>selectDay(day);
+    row.appendChild(btn);
+  });
+}
+
+function selectDay(day){
+  currentDay = day;
+  document.querySelectorAll('.day-btn').forEach((b,i)=>{
+    b.classList.toggle('active', DAYS[i]===day);
+  });
+  render();
+}
+
+function render(){
+  if(!currentDay) return;
+  const dept = document.getElementById('deptFilter').value;
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  const filtered = markets.filter(m=>
+    m.jours.includes(currentDay) &&
+    (!dept||m.dept===dept) &&
+    (!q||m.name.toLowerCase().includes(q)||m.dept.toLowerCase().includes(q))
+  );
+
+  // Stats
+  document.getElementById('sA').textContent = filtered.length;
+  document.getElementById('sB').textContent = filtered.filter(m=>m.betail).length;
+  document.getElementById('sD').textContent = new Set(filtered.map(m=>m.dept)).size;
+  const ni = (DAYS.indexOf(currentDay)+1)%7;
+  document.getElementById('sN').textContent = DSHORT[ni];
+
+  // Count bar
+  const cb = document.getElementById('countBar');
+  document.getElementById('countVal').textContent = filtered.length;
+  cb.style.display = filtered.length ? 'block' : 'none';
+
+  if(!filtered.length){
+    document.getElementById('output').innerHTML = `
+      <div class="empty-state">
+        <i class="ti ti-search-off" aria-hidden="true"></i>
+        <p>Aucun marché trouvé</p>
+        <small>Essayez un autre jour ou département</small>
+      </div>`;
+    return;
+  }
+
+  const byDept = {};
+  filtered.forEach(m=>{
+    if(!byDept[m.dept]) byDept[m.dept]=[];
+    byDept[m.dept].push(m);
+  });
+
+  let html = '';
+  for(const dept of Object.keys(byDept).sort()){
+    const icon = DEPT_ICONS[dept] || '📍';
+    html += `<div class="dept-section">
+      <div class="dept-header">
+        <div class="dept-icon">${icon}</div>
+        <span class="dept-name">${dept}</span>
+        <span class="dept-badge">${byDept[dept].length} marché${byDept[dept].length>1?'s':''}</span>
+      </div>
+      <div class="mkt-grid">`;
+
+    for(const m of byDept[dept]){
+      const isFeatured = m.note && (m.note.toLowerCase().includes('grand')||m.note.toLowerCase().includes('plus grand')||m.note.toLowerCase().includes('international'));
+      const ni2 = (m.jours.indexOf(currentDay)+1)%m.jours.length;
+      const nextJ = m.jours.length>1 ? m.jours[ni2] : null;
+      const isQuotidien = m.periodicite==='quotidien';
+
+      html += `<div class="mkt-card${isFeatured?' featured':''}${m.betail?' betail-card':''}">
+        <div class="mkt-name">${m.name}</div>
+        ${m.note ? `<div class="mkt-note">${m.note}</div>` : ''}
+        <div class="badges">
+          <span class="badge ${isQuotidien?'b-quotidien':'b-freq'}">${m.periodicite}</span>
+          ${m.betail ? '<span class="badge b-betail">🐄 Bétail</span>' : ''}
+          ${m.fixe ? '<span class="badge b-fixe">Fixe</span>' : ''}
+          ${m.flottant ? '<span class="badge b-flottant">🛶 Flottant</span>' : ''}
+          ${m.moderne ? '<span class="badge b-moderne">Modernisé</span>' : ''}
+        </div>
+        ${nextJ ? `<div class="next-day">Prochain : <span class="pill">${nextJ}</span></div>` : ''}
+      </div>`;
+    }
+    html += `</div></div>`;
+  }
+
+  document.getElementById('output').innerHTML = html;
+}
+
+buildDays();
+selectDay('Lundi');
+</script>
+</body>
+</html>
